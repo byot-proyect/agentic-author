@@ -2,6 +2,16 @@
 
 Local agent profiles, authorship and SHA-256 review records for Codex and Antigravity. Requires Node.js 22 or later. The workspace can run without Git, a remote service, or byot.toml.
 
+## Install from npm
+
+Run from the project root:
+
+    npx @byot-proyect/agentic-author@0.1.0 init
+    npx @byot-proyect/agentic-author@0.1.0 init --lang es
+
+To select a different workspace, pass its absolute path with --project.
+English is the default for a new workspace. Use --lang es for Spanish.
+
 ## Install from the GitHub release
 
 Run npx with the public release archive.
@@ -51,22 +61,6 @@ The commands also run through node .autoria/runtime/cli.mjs after initialization
 - unwire removes the managed instructions and preserves the local data.
 
 Agent instructions guide the workflow. The helper detects changes made outside that workflow and attributes their authorship as unknown once the next change is registered. SHA-256 identifies file content. Identities are selected locally.
-
-## Publish for npx
-
-The package name is @byot-proyect/agentic-author. Confirm the npm account
-can publish to the @byot-proyect scope before releasing a version.
-
-Inspect the package contents with npm pack --dry-run and test the resulting
-tarball locally. For a scoped public release, run npm publish --access public
-from the package root once publication is approved. Users can then invoke a
-fixed release with npx.
-
-    npx --package "@byot-proyect/agentic-author@0.1.0" \
-      agentic-author init --project "/ruta/al/proyecto" --lang es
-
-See [publishing scoped packages](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/)
-and [npx](https://docs.npmjs.com/cli/v11/commands/npx/).
 
 ## License
 
