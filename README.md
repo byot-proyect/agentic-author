@@ -4,12 +4,9 @@ Local agent profiles, authorship and SHA-256 review records for Codex and Antigr
 
 ## Install from the GitHub release
 
-With GitHub CLI authenticated as an account that can access the repository,
-download the release archive and start the installer with npx.
+Run npx with the public release archive.
 
-    gh release download v0.1.0 --repo byot-proyect/agentic-author \
-      --pattern "byot-proyect-agentic-author-0.1.0.tgz" --dir "/ruta/al/paquete"
-    npx --package "/ruta/al/paquete/byot-proyect-agentic-author-0.1.0.tgz" \
+    npx --package "https://github.com/byot-proyect/agentic-author/releases/download/v0.1.0/byot-proyect-agentic-author-0.1.0.tgz" \
       agentic-author init --project "/ruta/al/proyecto" --lang es
 
 Use the workspace root as the project path. Omit --lang es to use English
