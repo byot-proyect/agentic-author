@@ -1,5 +1,5 @@
 {
-  "name": "agentic-author",
+  "name": "@byot-proyect/agentic-author",
   "version": "0.1.0",
   "description": "Local agent identity, authorship and review records",
   "type": "module",

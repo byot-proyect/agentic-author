@@ -5,13 +5,13 @@ Local agent profiles, authorship and SHA-256 review records for Codex and Antigr
 ## Install from a local package
 
 From the Agentic Author source directory, run npm pack. It produces
-agentic-author-0.1.0.tgz. You can install the CLI or run it directly from the
+byot-proyect-agentic-author-0.1.0.tgz. You can install the CLI or run it directly from the
 tarball.
 
-    npm install --global "/ruta/al/paquete/agentic-author-0.1.0.tgz"
+    npm install --global "/ruta/al/paquete/byot-proyect-agentic-author-0.1.0.tgz"
     agentic-author init --project "/ruta/al/proyecto" --lang es
 
-    npm exec --package "/ruta/al/paquete/agentic-author-0.1.0.tgz" -- \
+    npm exec --package "/ruta/al/paquete/byot-proyect-agentic-author-0.1.0.tgz" -- \
       agentic-author init --project "/ruta/al/proyecto" --lang es
 
 Omit --lang es for an initial installation in English. After initialization,
@@ -44,16 +44,15 @@ Agent instructions guide the workflow. The helper detects changes made outside t
 
 ## Publish for npx
 
-Choose and verify the package name or npm scope, then set it in the package
-manifest. A GitHub organization and an npm scope are configured separately.
-Confirm the npm account has publish access to the selected scope.
+The package name is @byot-proyect/agentic-author. Confirm the npm account
+can publish to the @byot-proyect scope before releasing a version.
 
 Inspect the package contents with npm pack --dry-run and test the resulting
 tarball locally. For a scoped public release, run npm publish --access public
 from the package root once publication is approved. Users can then invoke a
-fixed release with npx. Replace the example scope with the published one.
+fixed release with npx.
 
-    npx --package "@your-scope/agentic-author@0.1.0" \
+    npx --package "@byot-proyect/agentic-author@0.1.0" \
       agentic-author init --project "/ruta/al/proyecto" --lang es
 
 See [publishing scoped packages](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/)
