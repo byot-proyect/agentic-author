@@ -3,7 +3,8 @@
   "version": "0.1.0",
   "description": "Local agent identity, authorship and review records",
   "type": "module",
+  "license": "MIT",
   "bin": {"agentic-author": "./lib/cli.mjs"},
   "engines": {"node": ">=22"},
-  "files": ["lib", "README.md", "docs/contrato-personalidad.md"]
+  "files": ["lib", "LICENSE", "README.md", "docs/contrato-personalidad.md"]
 }
