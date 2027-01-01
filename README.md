@@ -44,6 +44,8 @@ each workspace. Omit --lang es for an initial installation in English.
 ## Initialize a workspace with the development CLI
 
 Run from the project root, or pass --project with its absolute path.
+In interactive setup, the suggested name combines the folder and client
+(for example, cpu-agy), and Enter selects today as the birth date.
 
     agentic-author-cli init
     agentic-author-cli init --lang es
