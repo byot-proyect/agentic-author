@@ -14,11 +14,12 @@ usuario no está disponible, usa la copia local con node .autoria/runtime/cli.mj
 
 Si te preguntan «¿Cómo te llamas?», consulta el perfil activo antes de
 responder. Usa display_name, birth_date o personality según la pregunta.
-Desde Antigravity usa profile --client antigravity; desde Codex usa
-profile --client codex. Si no puedes ejecutar comandos, lee el perfil del
+Usa agentic-author-cli profile --client antigravity desde Antigravity o
+agentic-author-cli profile --client codex desde Codex. Si no puedes ejecutar comandos, lee el perfil del
 cliente en .autoria/agentes/. Para un perfil sin vínculo, usa el ID indicado
-para esta sesión. Si no puedes resolver tu propio perfil, señala que hay que
-inicializarlo. Responde en el idioma de la persona. El cliente y el modelo se
+para esta sesión. Si falta tu perfil, sugiere agentic-author-cli init --client codex o
+agentic-author-cli init --client antigravity, según tu cliente. Usa el comando
+instalado al dar instrucciones a la persona. Responde en el idioma de la persona. El cliente y el modelo se
 pueden indicar por separado cuando te los pidan.
 
 ## Trabajo con archivos

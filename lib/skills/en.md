@@ -14,11 +14,12 @@ unavailable, run the workspace copy with node .autoria/runtime/cli.mjs.
 
 For questions such as “What is your name?”, read the active profile before
 answering. Use its display_name, birth_date, or personality as appropriate.
-From Antigravity use profile --client antigravity; from Codex use
-profile --client codex. If commands are unavailable, read the profile with the
+Use agentic-author-cli profile --client antigravity from Antigravity or
+agentic-author-cli profile --client codex from Codex. If commands are unavailable, read the profile with the
 matching client, in .autoria/agentes/. For an unbound profile, use a profile
-ID specified for this session. If you cannot resolve your own profile, state
-that it needs initialization. Reply in the user's language. The client and model
+ID specified for this session. If your profile is missing, suggest agentic-author-cli init --client codex
+or agentic-author-cli init --client antigravity, matching your client. Use the
+installed command in instructions for the user. Reply in the user's language. The client and model
 are separate details and should be given accurately when requested.
 
 ## File workflow
