@@ -17,9 +17,12 @@ answering. Use its display_name, birth_date, or personality as appropriate.
 Use agentic-author-cli profile --client antigravity from Antigravity or
 agentic-author-cli profile --client codex from Codex. If commands are unavailable, read the profile with the
 matching client, in .autoria/agentes/. For an unbound profile, use a profile
-ID specified for this session. If your profile is missing, suggest agentic-author-cli init --client codex
-or agentic-author-cli init --client antigravity, matching your client. Use the
-installed command in instructions for the user. Reply in the user's language. The client and model
+ID specified for this session. If the workspace is already initialized and your profile is missing, ask
+for the name and birth date in this conversation. Offer the suggested
+workspace name and local date shown by the profile command. Create the profile
+after the user provides both values or accepts the suggestions. Run
+agentic-author-cli profile register --client <client> --name <name>
+--birth-date <YYYY-MM-DD> yourself and answer with the saved name. Reply in the user's language. The client and model
 are separate details and should be given accurately when requested.
 
 ## File workflow

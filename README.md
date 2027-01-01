@@ -61,6 +61,9 @@ Open a new agent session in the initialized workspace and ask "What is your name
 or "¿Cómo te llamas?". The managed rule loads the profile for that client and
 uses its display name. You can inspect the same profile with
 agentic-author-cli profile --client antigravity or --client codex.
+If the workspace already has the skill and your client needs its own profile,
+the agent asks for your choices in the conversation and registers the profile
+with profile register. The workspace setup stays in place.
 
 ## Record work
 

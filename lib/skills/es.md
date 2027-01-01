@@ -17,9 +17,12 @@ responder. Usa display_name, birth_date o personality según la pregunta.
 Usa agentic-author-cli profile --client antigravity desde Antigravity o
 agentic-author-cli profile --client codex desde Codex. Si no puedes ejecutar comandos, lee el perfil del
 cliente en .autoria/agentes/. Para un perfil sin vínculo, usa el ID indicado
-para esta sesión. Si falta tu perfil, sugiere agentic-author-cli init --client codex o
-agentic-author-cli init --client antigravity, según tu cliente. Usa el comando
-instalado al dar instrucciones a la persona. Responde en el idioma de la persona. El cliente y el modelo se
+para esta sesión. Si el proyecto ya está inicializado y falta tu perfil, pregunta en esta
+conversación por el nombre y la fecha de nacimiento. Ofrece el nombre del
+proyecto con el sufijo del cliente y la fecha local que muestra profile.
+Cuando la persona proporcione ambos valores o acepte los sugeridos, ejecuta
+tú agentic-author-cli profile register --client <cliente> --name <nombre>
+--birth-date <AAAA-MM-DD> y responde con el nombre guardado. Responde en el idioma de la persona. El cliente y el modelo se
 pueden indicar por separado cuando te los pidan.
 
 ## Trabajo con archivos
