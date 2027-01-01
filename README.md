@@ -19,8 +19,8 @@ or byot.toml.
 
 Run from the project root:
 
-    npx @byot-proyect/agentic-author@0.1.0 init
-    npx @byot-proyect/agentic-author@0.1.0 init --lang es
+    npx @byot-proyect/agentic-author@latest init
+    npx @byot-proyect/agentic-author@latest init --lang es
 
 To select a different workspace, pass its absolute path with --project.
 English is the default for a new workspace. Use --lang es for Spanish.
@@ -29,19 +29,18 @@ English is the default for a new workspace. Use --lang es for Spanish.
 
 Run npx with the public release archive.
 
-    npx --package "https://github.com/byot-proyect/agentic-author/releases/download/v0.1.0/byot-proyect-agentic-author-0.1.0.tgz" \
-      agentic-author init --project "/ruta/al/proyecto" --lang es
+    npx --package "https://github.com/byot-proyect/agentic-author/releases/download/v0.3.0/byot-proyect-agentic-author-0.3.0.tgz" \
+      agentic-author-cli init --project "/ruta/al/proyecto" --lang es
 
 Use the workspace root as the project path. Omit --lang es to use English
 for a new project.
 
-## Install the development build for your user
+## Install the CLI for your user
 
-From the source checkout, run npm pack to create
-byot-proyect-agentic-author-0.3.0.tgz. Run the installer from the checkout or
-use the exported installer next to the archive.
+Download the installer and the tarball from the [v0.3.0 release](https://github.com/byot-proyect/agentic-author/releases/tag/v0.3.0).
+Put them in the same directory and run the installer with the tarball path.
 
-    bash "/ruta/al/agentic-author/scripts/install-agentic-author.sh" \
+    bash "/ruta/al/paquete/install-agentic-author.sh" \
       "/ruta/al/paquete/byot-proyect-agentic-author-0.3.0.tgz"
 
 The installer places the executable in the user's .local/bin and returns to
@@ -54,7 +53,7 @@ run initialization separately.
 Codex and Antigravity use the same executable. Profiles and history live in
 each workspace. Omit --lang es for an initial installation in English.
 
-## Initialize a workspace with the development CLI
+## Initialize a workspace with the CLI
 
 Run from the project root, or pass --project with its absolute path.
 In interactive setup, the suggested name combines the folder and client
@@ -92,14 +91,13 @@ installed copy with node .autoria/runtime/cli.mjs.
 
 Agent instructions guide the workflow. The helper detects changes made outside that workflow and attributes their authorship as unknown once the next change is registered. SHA-256 identifies file content. Identities are selected locally.
 
-## Client profiles and file timeline in the development checkout
+## Client profiles and file timeline
 
-The next release adds one named profile per client in the same workspace. To
-try it from a checkout, initialize the two profiles with the local CLI:
+A workspace supports one named profile per client. Initialize each profile with the CLI:
 
-    node "/ruta/al/agentic-author/lib/cli.mjs" init --project "/ruta/al/proyecto" \
+    agentic-author-cli init --project "/ruta/al/proyecto" \
       --client codex --name Ada --birth-date 2026-12-31
-    node "/ruta/al/agentic-author/lib/cli.mjs" init --project "/ruta/al/proyecto" \
+    agentic-author-cli init --project "/ruta/al/proyecto" \
       --client antigravity --name Bruno --birth-date 2026-12-31
 
 Subsequent calls reuse each profile. The installer uses the client when it can
