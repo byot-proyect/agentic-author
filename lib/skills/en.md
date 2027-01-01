@@ -9,13 +9,16 @@ description: >-
 
 Use the local CLI at .autoria/runtime/cli.mjs from the project root.
 
-1. Run node .autoria/runtime/cli.mjs profile before editing or reviewing. Use
-   --agent with the selected agent ID when the workspace has several profiles.
-   Follow the profile's tone and preferences within the project's instructions.
+1. Run node .autoria/runtime/cli.mjs profile before editing or reviewing. The
+   workspace can bind one profile to Codex and another to Antigravity. If
+   discovery is inconclusive, pass --client codex or --client antigravity.
+   Initialize a missing client profile with the user's chosen name and birth
+   date. Use --agent when the user explicitly selects an existing ID.
+   Follow the selected profile's preferences within the project's instructions.
 2. Before creating or editing a file, run begin --file <path>. Keep its change ID,
    make the edit with your normal tools, then run record --change <id>.
    Use --coauthor <agent-id> only for a known contributor and repeat as needed.
-   Use --note for a short description without private data.
+   Use --responsibility for the role in this task and --note for a short description without private data.
    If you made no change, use cancel --change <id> to release the pending record.
 3. For a review, inspect the current version, then run review --file <path>
    --verdict approved|changes-requested|commented with --sha256 set to the exact
@@ -23,3 +26,8 @@ Use the local CLI at .autoria/runtime/cli.mjs from the project root.
 4. Run doctor at handoff to surface unfinished changes. A drifted version is
    recorded with unknown authorship when the next registered change is saved.
    Keep missing evidence or incomplete records explicit.
+
+5. Use timeline --file <path> to find who changed an artifact, when, and its
+   before and after hashes. When an event has before_git, recover --event <id>
+   --out <new-path> can write the exact pre-change bytes to a separate file.
+   The helper verifies the SHA-256. Recovery needs that Git object locally.

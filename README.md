@@ -62,6 +62,35 @@ The commands also run through node .autoria/runtime/cli.mjs after initialization
 
 Agent instructions guide the workflow. The helper detects changes made outside that workflow and attributes their authorship as unknown once the next change is registered. SHA-256 identifies file content. Identities are selected locally.
 
+## Client profiles and file timeline in the development checkout
+
+The next release adds one named profile per client in the same workspace. To
+try it from a checkout, initialize the two profiles with the local CLI:
+
+    node "/ruta/al/agentic-author/lib/cli.mjs" init --project "/ruta/al/proyecto" \
+      --client codex --name Ada --birth-date 2026-12-31
+    node "/ruta/al/agentic-author/lib/cli.mjs" init --project "/ruta/al/proyecto" \
+      --client antigravity --name Bruno --birth-date 2026-12-31
+
+Subsequent calls reuse each profile. The installer uses the client when it can
+identify it. On Linux it checks the launcher process; a Codex session marker is
+also recognized. Set AGENTIC_AUTHOR_CLIENT or pass --client if the client is
+unclear. To link a legacy profile, run init with both --agent and --client.
+This preserves the profile ID and its existing records.
+
+From the initialized project, begin and record use the selected profile. Set
+--responsibility to describe its role for this change or review. Use timeline to
+view event IDs, dates, actors and exact before/after/reviewed hashes.
+
+    node .autoria/runtime/cli.mjs timeline --file "docs/requirements.md"
+    node .autoria/runtime/cli.mjs recover --event "<event-id>" \
+      --out "requirements-before.md"
+
+The helper records before_git when the file before the edit matches the
+committed bytes in HEAD. Recover checks the SHA-256 and creates a separate
+file. A dirty or untracked before-version keeps its hash in the timeline and
+may have no recoverable Git object. Local attribution works without Git.
+
 ## License
 
 [MIT License](LICENSE).
