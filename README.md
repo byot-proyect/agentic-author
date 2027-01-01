@@ -25,16 +25,20 @@ for a new project.
 ## Install the development build for your user
 
 From the source checkout, run npm pack to create
-byot-proyect-agentic-author-0.2.0.tgz. Then install the CLI once under the
-npm prefix for your user, or run it from the tarball.
+byot-proyect-agentic-author-0.2.0.tgz. Run the installer from the checkout or
+use the exported installer next to the archive.
 
-    npm install --global "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz"
-    agentic-author-cli init --project "/ruta/al/proyecto" --lang es
+    bash "/ruta/al/agentic-author/scripts/install-agentic-author.sh" \
+      "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz"
 
-    npx --package "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz" \
-      agentic-author-cli init --project "/ruta/al/proyecto" --lang es
+The installer places the executable in the user's .local/bin and returns to
+your terminal. It prints a PATH command if needed. In the target project,
+run initialization separately.
 
-Codex and Antigravity use the same executable; profiles and history live in
+    agentic-author-cli init --client codex --lang es
+    agentic-author-cli init --client antigravity --lang es
+
+Codex and Antigravity use the same executable. Profiles and history live in
 each workspace. Omit --lang es for an initial installation in English.
 
 ## Initialize a workspace with the development CLI
