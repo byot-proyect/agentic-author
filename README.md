@@ -22,28 +22,28 @@ Run npx with the public release archive.
 Use the workspace root as the project path. Omit --lang es to use English
 for a new project.
 
-## Install from a local package
+## Install the development build for your user
 
-From the Agentic Author source directory, run npm pack. It produces
-byot-proyect-agentic-author-0.1.0.tgz. You can install the CLI or run it directly from the
-tarball.
+From the source checkout, run npm pack to create
+byot-proyect-agentic-author-0.2.0.tgz. Then install the CLI once under the
+npm prefix for your user, or run it from the tarball.
 
-    npm install --global "/ruta/al/paquete/byot-proyect-agentic-author-0.1.0.tgz"
-    agentic-author init --project "/ruta/al/proyecto" --lang es
+    npm install --global "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz"
+    agentic-author-cli init --project "/ruta/al/proyecto" --lang es
 
-    npm exec --package "/ruta/al/paquete/byot-proyect-agentic-author-0.1.0.tgz" -- \
-      agentic-author init --project "/ruta/al/proyecto" --lang es
+    npx --package "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz" \
+      agentic-author-cli init --project "/ruta/al/proyecto" --lang es
 
-Omit --lang es for an initial installation in English. After initialization,
-the skill and its helper run locally in the project.
+Codex and Antigravity use the same executable; profiles and history live in
+each workspace. Omit --lang es for an initial installation in English.
 
-## Initialize a workspace
+## Initialize a workspace with the development CLI
 
 Run from the project root, or pass --project with its absolute path.
 
-    agentic-author init
-    agentic-author init --lang es
-    agentic-author init --name Ada --birth-date 2026-12-31 --lang es
+    agentic-author-cli init
+    agentic-author-cli init --lang es
+    agentic-author-cli init --name Ada --birth-date 2026-12-31 --lang es
 
 New installations default to English. The installed skill, managed AGENTS.md block, and CLI messages use the selected language. Reusing init preserves the existing language when --lang is omitted. Set --lang en to switch back. Profiles and records stay in .autoria/. When multiple agents are registered, select one with --agent or AGENTIC_AUTHOR_AGENT. Add --questionnaire for guided personality settings.
 
@@ -51,7 +51,8 @@ El inglés es el idioma inicial. La opción --lang es instala las instrucciones 
 
 ## Record work
 
-The commands also run through node .autoria/runtime/cli.mjs after initialization.
+Use agentic-author-cli after initialization. A workspace can also run its
+installed copy with node .autoria/runtime/cli.mjs.
 
 - profile shows the selected identity and preferences.
 - begin --file captures the bytes before an edit. record --change stores the new SHA-256 and optional --coauthor IDs. cancel --change releases an unchanged file.
@@ -82,8 +83,8 @@ From the initialized project, begin and record use the selected profile. Set
 --responsibility to describe its role for this change or review. Use timeline to
 view event IDs, dates, actors and exact before/after/reviewed hashes.
 
-    node .autoria/runtime/cli.mjs timeline --file "docs/requirements.md"
-    node .autoria/runtime/cli.mjs recover --event "<event-id>" \
+    agentic-author-cli timeline --file "docs/requirements.md"
+    agentic-author-cli recover --event "<event-id>" \
       --out "requirements-before.md"
 
 The helper records before_git when the file before the edit matches the

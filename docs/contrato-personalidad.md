@@ -46,7 +46,7 @@ el CLI no propone una etiqueta. Sólo la guarda si se selecciona explícitamente
 
 ## Comportamiento de la primera versión
 
-1. En `agentic-author init`, permitir elegir **Serio y natural** con los seis
+1. En `agentic-author-cli init`, permitir elegir **Serio y natural** con los seis
    valores del ejemplo o contestar las seis preguntas. El perfil rápido
    se guarda sin etiqueta de estilo por omisión.
 2. Mostrar el perfil y una respuesta de ejemplo antes de guardarlo. Por ejemplo,

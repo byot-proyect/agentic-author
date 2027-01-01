@@ -7,9 +7,10 @@ description: >-
 
 # Autoría Agéntica
 
-Usa el CLI local en .autoria/runtime/cli.mjs desde la raíz del proyecto.
+Ejecuta agentic-author-cli desde la raíz del proyecto. Si el binario del
+usuario no está disponible, usa la copia local con node .autoria/runtime/cli.mjs.
 
-1. Ejecuta node .autoria/runtime/cli.mjs profile antes de editar o revisar.
+1. Ejecuta agentic-author-cli profile antes de editar o revisar.
    El proyecto puede vincular un perfil a Codex y otro a Antigravity. Si el
    cliente no se detecta, indica --client codex o --client antigravity.
    Inicializa el perfil faltante con el nombre y fecha que indique el usuario.

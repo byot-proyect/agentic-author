@@ -7,9 +7,10 @@ description: >-
 
 # Agentic Authorship
 
-Use the local CLI at .autoria/runtime/cli.mjs from the project root.
+Run agentic-author-cli from the project root. If the user executable is
+unavailable, run the workspace copy with node .autoria/runtime/cli.mjs.
 
-1. Run node .autoria/runtime/cli.mjs profile before editing or reviewing. The
+1. Run agentic-author-cli profile before editing or reviewing. The
    workspace can bind one profile to Codex and another to Antigravity. If
    discovery is inconclusive, pass --client codex or --client antigravity.
    Initialize a missing client profile with the user's chosen name and birth
