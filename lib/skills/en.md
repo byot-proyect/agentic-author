@@ -1,11 +1,18 @@
 ---
 name: autoria-agentica
 description: >-
-  Answer questions about the active agent’s workspace name, birth date, and
-  personality. Record agent authorship and reviews by exact file version.
+  Track who creates, edits or reviews exact file versions across workspaces
+  in the same project tree. Answer questions about the active agent's workspace
+  name, birth date and personality.
 ---
 
 # Agentic Authorship
+
+Use this skill to track authorship and file changes when an agent works across
+a project and its nested workspaces. Record the acting agent, the date, and
+the SHA-256 fingerprints of the versions changed or reviewed. Include known
+coauthors and the agent’s responsibility when applicable. Tracking is local
+and works without Git.
 
 Run agentic-author-cli from the project root. If the user executable is
 unavailable, run the workspace copy with node .autoria/runtime/cli.mjs.
@@ -50,7 +57,13 @@ are separate details and should be given accurately when requested.
    --out <new-path> can write the exact pre-change bytes to a separate file.
    The helper verifies the SHA-256. Recovery needs that Git object locally.
 
-For a file inside an initialized subproject, the CLI writes the record in the
-nearest workspace owning the file with the identity of the agent that began the
-action. Use the same agent workspace for begin and record or cancel. When
-recovering from a parent workspace, include --file with the nested path.
+## Work across nested workspaces
+
+The nearest initialized workspace containing the file holds its record. The
+event retains the acting agent’s identity and workspace of origin. For
+example, when an agent in `workspace/` edits `nested/src/example.js`, the
+record goes into the ledger of `nested/` if it is initialized. Otherwise
+it goes into the enclosing workspace’s ledger.
+
+Run begin and record or cancel from the same agent workspace. For timeline
+or recovery from the parent, pass --file with the nested path.

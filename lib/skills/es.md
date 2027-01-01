@@ -1,11 +1,18 @@
 ---
 name: autoria-agentica
 description: >-
-  Responde preguntas sobre el nombre, nacimiento y personalidad del agente
-  activo. Registra autoría y revisiones por versión exacta de archivo.
+  Registra quién crea, modifica o revisa cada versión de un archivo entre
+  espacios de trabajo del mismo árbol. Responde sobre el nombre, la fecha de
+  nacimiento y la personalidad del agente activo.
 ---
 
 # Autoría Agéntica
+
+Usa esta skill para dar trazabilidad a la autoría y a los cambios cuando un
+agente trabaja en un proyecto y sus espacios anidados. Registra quién actuó,
+cuándo y el SHA-256 de las versiones modificadas o revisadas. Incluye los
+coautores conocidos y la responsabilidad del agente cuando corresponda.
+La bitácora es local y funciona sin Git.
 
 Ejecuta agentic-author-cli desde la raíz del proyecto. Si el binario del
 usuario no está disponible, usa la copia local con node .autoria/runtime/cli.mjs.
@@ -51,7 +58,14 @@ pueden indicar por separado cuando te los pidan.
    <id> --out <ruta-nueva> recupera los bytes previos en otro archivo. El helper
    verifica el SHA-256. El objeto de Git debe estar disponible localmente.
 
-Si el archivo está dentro de un subproyecto inicializado, el CLI registra el
-evento en la bitácora del proyecto dueño y conserva la identidad del agente que
-actuó. Ejecuta begin y record o cancel desde el mismo workspace del agente. Si
-recuperas desde el proyecto padre, incluye --file con la ruta anidada.
+## Trabajo entre espacios anidados
+
+El registro se guarda en el espacio inicializado más cercano que contiene el
+archivo. El evento conserva la identidad y el espacio de origen del agente
+que actuó. Por ejemplo, si un agente de `workspace/` modifica
+`nested/src/example.js`, el registro se guarda en la bitácora de `nested/`
+si ya está inicializado. De lo contrario, se guarda en el espacio que lo contiene.
+
+Ejecuta begin y record o cancel desde el mismo espacio del agente. Para consultar
+el historial o recuperar una versión desde el proyecto padre, pasa --file
+con la ruta anidada.

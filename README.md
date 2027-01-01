@@ -1,6 +1,19 @@
 # Agentic Author · Autoría Agéntica
 
-Local agent profiles, authorship and SHA-256 review records for Codex and Antigravity. Requires Node.js 22 or later. The workspace can run without Git, a remote service, or byot.toml.
+Agentic Author provides local authorship and change traceability when Codex
+and Antigravity work across a project and its nested workspaces. It records who
+created, edited or reviewed a file, when they acted, and the SHA-256 fingerprints
+of the versions involved. Each event keeps the acting agent’s identity and
+workspace of origin. Agents can also record known coauthors and their role in
+the work.
+
+Autoría Agéntica permite saber quién creó, modificó o revisó un archivo, cuándo
+lo hizo y qué versión quedó registrada, aunque el agente actúe desde otro
+espacio de trabajo dentro del mismo árbol. La bitácora del espacio dueño del
+archivo conserva la identidad y el espacio de origen del agente.
+
+Requires Node.js 22 or later. Local tracking works without Git, remote services
+or byot.toml.
 
 ## Install from npm
 
@@ -113,8 +126,12 @@ may have no recoverable Git object. Local attribution works without Git.
 The CLI uses the active workspace to resolve the agent profile. For a file
 inside an initialized subproject, it records changes and reviews in the
 nearest initialized workspace that owns the file. The event keeps the acting
-agent's ID and name and the relative workspace of that agent. A folder
-without its own installation uses its enclosing workspace.
+agent's ID and name and the relative workspace of that agent. For example,
+if an agent in `workspace/` edits `nested/src/example.js`, the event goes into
+`workspace/nested/.autoria/eventos.jsonl` when `nested/` is initialized.
+The agent from `workspace/` receives credit. If `nested/` has no installation,
+the event goes into the enclosing workspace. The same rule applies to source
+code, documents and other files.
 
 Start and finish changes from the same agent workspace. Pass the ID from
 begin unchanged to record or cancel. Use timeline --file or history --file
