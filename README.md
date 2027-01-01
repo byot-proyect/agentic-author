@@ -55,6 +55,13 @@ New installations default to English. The installed skill, managed AGENTS.md blo
 
 El inglés es el idioma inicial. La opción --lang es instala las instrucciones y el CLI en español. Se puede cambiar de idioma sin perder el perfil ni la bitácora. Con --questionnaire se activa el cuestionario de personalidad.
 
+## Ask about the workspace identity
+
+Open a new agent session in the initialized workspace and ask "What is your name?"
+or "¿Cómo te llamas?". The managed rule loads the profile for that client and
+uses its display name. You can inspect the same profile with
+agentic-author-cli profile --client antigravity or --client codex.
+
 ## Record work
 
 Use agentic-author-cli after initialization. A workspace can also run its

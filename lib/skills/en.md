@@ -1,14 +1,27 @@
 ---
 name: autoria-agentica
 description: >-
-  Record which agent creates, edits, or reviews workspace files and track
-  exact SHA-256 versions without Git or a remote service.
+  Answer questions about the active agent’s workspace name, birth date, and
+  personality. Record agent authorship and reviews by exact file version.
 ---
 
 # Agentic Authorship
 
 Run agentic-author-cli from the project root. If the user executable is
 unavailable, run the workspace copy with node .autoria/runtime/cli.mjs.
+
+## Questions about your identity
+
+For questions such as “What is your name?”, read the active profile before
+answering. Use its display_name, birth_date, or personality as appropriate.
+From Antigravity use profile --client antigravity; from Codex use
+profile --client codex. If commands are unavailable, read the profile with the
+matching client, in .autoria/agentes/. For an unbound profile, use a profile
+ID specified for this session. If you cannot resolve your own profile, state
+that it needs initialization. Reply in the user's language. The client and model
+are separate details and should be given accurately when requested.
+
+## File workflow
 
 1. Run agentic-author-cli profile before editing or reviewing. The
    workspace can bind one profile to Codex and another to Antigravity. If
