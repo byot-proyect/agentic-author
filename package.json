@@ -1,6 +1,6 @@
 {
   "name": "@byot-proyect/agentic-author",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Local agent identity, authorship and review records",
   "type": "module",
   "license": "MIT",

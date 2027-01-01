@@ -29,19 +29,19 @@ English is the default for a new workspace. Use --lang es for Spanish.
 
 Run npx with the public release archive.
 
-    npx --package "https://github.com/byot-proyect/agentic-author/releases/download/v0.3.0/byot-proyect-agentic-author-0.3.0.tgz" \
-      agentic-author-cli init --project "/ruta/al/proyecto" --lang es
+    npx --package "https://github.com/byot-proyect/agentic-author/releases/download/v0.3.1/byot-proyect-agentic-author-0.3.1.tgz" \
+      agentic-author-cli init --project "/path/to/project"
 
-Use the workspace root as the project path. Omit --lang es to use English
-for a new project.
+Use the workspace root as the project path. New workspaces default to English.
+Add --lang es to install the Spanish version.
 
 ## Install the CLI for your user
 
-Download the installer and the tarball from the [v0.3.0 release](https://github.com/byot-proyect/agentic-author/releases/tag/v0.3.0).
+Download the installer and the tarball from the [v0.3.1 release](https://github.com/byot-proyect/agentic-author/releases/tag/v0.3.1).
 Put them in the same directory and run the installer with the tarball path.
 
-    bash "/ruta/al/paquete/install-agentic-author.sh" \
-      "/ruta/al/paquete/byot-proyect-agentic-author-0.3.0.tgz"
+    bash "/path/to/downloads/install-agentic-author.sh" \
+      "/path/to/downloads/byot-proyect-agentic-author-0.3.1.tgz"
 
 The installer places the executable in the user's .local/bin and returns to
 your terminal. It prints a PATH command if needed. In the target project,
@@ -95,9 +95,9 @@ Agent instructions guide the workflow. The helper detects changes made outside t
 
 A workspace supports one named profile per client. Initialize each profile with the CLI:
 
-    agentic-author-cli init --project "/ruta/al/proyecto" \
+    agentic-author-cli init --project "/path/to/project" \
       --client codex --name Ada --birth-date 2026-12-31
-    agentic-author-cli init --project "/ruta/al/proyecto" \
+    agentic-author-cli init --project "/path/to/project" \
       --client antigravity --name Bruno --birth-date 2026-12-31
 
 Subsequent calls reuse each profile. The installer uses the client when it can
