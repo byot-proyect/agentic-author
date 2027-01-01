@@ -25,11 +25,11 @@ for a new project.
 ## Install the development build for your user
 
 From the source checkout, run npm pack to create
-byot-proyect-agentic-author-0.2.0.tgz. Run the installer from the checkout or
+byot-proyect-agentic-author-0.3.0.tgz. Run the installer from the checkout or
 use the exported installer next to the archive.
 
     bash "/ruta/al/agentic-author/scripts/install-agentic-author.sh" \
-      "/ruta/al/paquete/byot-proyect-agentic-author-0.2.0.tgz"
+      "/ruta/al/paquete/byot-proyect-agentic-author-0.3.0.tgz"
 
 The installer places the executable in the user's .local/bin and returns to
 your terminal. It prints a PATH command if needed. In the target project,
@@ -107,6 +107,25 @@ The helper records before_git when the file before the edit matches the
 committed bytes in HEAD. Recover checks the SHA-256 and creates a separate
 file. A dirty or untracked before-version keeps its hash in the timeline and
 may have no recoverable Git object. Local attribution works without Git.
+
+## Nested workspaces
+
+The CLI uses the active workspace to resolve the agent profile. For a file
+inside an initialized subproject, it records changes and reviews in the
+nearest initialized workspace that owns the file. The event keeps the acting
+agent's ID and name and the relative workspace of that agent. A folder
+without its own installation uses its enclosing workspace.
+
+Start and finish changes from the same agent workspace. Pass the ID from
+begin unchanged to record or cancel. Use timeline --file or history --file
+from the parent or the workspace that owns the file. From the parent,
+the file view includes historical records already saved in ancestor ledgers
+within the selected workspace.
+
+To recover a version from the parent, pass the path as well as the event ID.
+
+    agentic-author-cli recover --file "nested/src/example.js" \
+      --event "<event-id>" --out "example-before.js"
 
 ## License
 

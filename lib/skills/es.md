@@ -50,3 +50,8 @@ pueden indicar por separado cuando te los pidan.
    hashes anterior y posterior. Si el evento tiene before_git, recover --event
    <id> --out <ruta-nueva> recupera los bytes previos en otro archivo. El helper
    verifica el SHA-256. El objeto de Git debe estar disponible localmente.
+
+Si el archivo está dentro de un subproyecto inicializado, el CLI registra el
+evento en la bitácora del proyecto dueño y conserva la identidad del agente que
+actuó. Ejecuta begin y record o cancel desde el mismo workspace del agente. Si
+recuperas desde el proyecto padre, incluye --file con la ruta anidada.

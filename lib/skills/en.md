@@ -49,3 +49,8 @@ are separate details and should be given accurately when requested.
    before and after hashes. When an event has before_git, recover --event <id>
    --out <new-path> can write the exact pre-change bytes to a separate file.
    The helper verifies the SHA-256. Recovery needs that Git object locally.
+
+For a file inside an initialized subproject, the CLI writes the record in the
+nearest workspace owning the file with the identity of the agent that began the
+action. Use the same agent workspace for begin and record or cancel. When
+recovering from a parent workspace, include --file with the nested path.
